@@ -1,0 +1,23 @@
+[gd_resource type="TileSet" format=3 uid="uid://dtsqqocui4m8n"]
+
+[ext_resource type="Texture2D" uid="uid://daq5ck36xdsd5" path="res://assets/icon.svg" id="1_sdj6w"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h14pc"]
+texture = ExtResource("1_sdj6w")
+texture_region_size = Vector2i(32, 32)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/next_alternative_id = 2
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/1 = 1
+2:2/1/modulate = Color(1, 0, 0.013448715, 1)
+2:2/1/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[resource]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+physics_layer_1/collision_layer = 4
+physics_layer_1/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_h14pc")

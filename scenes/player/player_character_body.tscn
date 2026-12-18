@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://e5e7alx2xohs"]
+
+[ext_resource type="Script" uid="uid://dmm2wjtri3y6x" path="res://scenes/player/player_character_2d.gd" id="1_mab0n"]
+[ext_resource type="Texture2D" uid="uid://daq5ck36xdsd5" path="res://assets/icon.svg" id="2_ccdje"]
+[ext_resource type="Script" uid="uid://bsoyly2hrt6sl" path="res://scenes/player/hurtbox.gd" id="3_hk85h"]
+[ext_resource type="Script" uid="uid://bkd1ypfg85pab" path="res://scenes/player/input_direction.gd" id="4_n6cqy"]
+[ext_resource type="Script" uid="uid://opsyqna78314" path="res://scenes/player/dash_reset_velocity.gd" id="4_rx00h"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0wfyh"]
+height = 38.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(14, 28)
+
+[node name="PlayerCharacterBody" type="CharacterBody2D" unique_id=1375479149 node_paths=PackedStringArray("lock_acceleration_timer")]
+collision_mask = 2
+script = ExtResource("1_mab0n")
+air_accel_speed = 600.0
+jump_y_vel = 460.0
+air_friction = 0.05
+lock_acceleration_timer = NodePath("LockAcceleration")
+bounce_vert_boost = 500.0
+timed_jump_boost_percent = 1.2
+metadata/_custom_type_script = "uid://dmm2wjtri3y6x"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=817431439]
+scale = Vector2(0.171875, 0.31249997)
+texture = ExtResource("2_ccdje")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2092144392]
+shape = SubResource("CapsuleShape2D_0wfyh")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2083367867]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("3_hk85h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=959659821]
+shape = SubResource("RectangleShape2D_sugp2")
+debug_color = Color(0.70196074, 0, 0.4882655, 0.41960785)
+
+[node name="DashResetVelocity" type="Timer" parent="." unique_id=1018639713]
+process_callback = 0
+wait_time = 0.17
+one_shot = true
+script = ExtResource("4_rx00h")
+
+[node name="LockAcceleration" type="Timer" parent="." unique_id=1673188623]
+process_callback = 0
+wait_time = 0.2
+one_shot = true
+
+[node name="PlayerInputDirection" type="Node" parent="." unique_id=1645262758 node_paths=PackedStringArray("lock_accel", "dash_reset", "character_body")]
+script = ExtResource("4_n6cqy")
+left_action = "direction_left"
+right_action = "direction_right"
+up_action = "direction_up"
+down_action = "direction_down"
+dash_action = "dash"
+jump_action = "jump"
+_dash_velocity = 1000.0
+_dash_reset_percent = 0.75
+lock_accel = NodePath("../LockAcceleration")
+dash_reset = NodePath("../DashResetVelocity")
+character_body = NodePath("..")
+metadata/_custom_type_script = "uid://bkd1ypfg85pab"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=639880437]
+zoom = Vector2(1.5, 1.5)
+
+[connection signal="cancel_lock" from="." to="DashResetVelocity" method="_cancel_lock"]
+[connection signal="timeout" from="DashResetVelocity" to="PlayerInputDirection" method="_reset_dash_velocity"]
