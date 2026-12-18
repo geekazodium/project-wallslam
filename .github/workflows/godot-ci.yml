@@ -35,6 +35,7 @@ env:
   EXPORT_NAME: project-wallslam
   PROJECT_PATH: ./
   EXPORT_BRANCH: gh-pages
+  UPLOAD_ITCH: false
 
 jobs:
   export-web:
@@ -69,6 +70,7 @@ jobs:
   butler-push: ## requires ITCH_PROJECT_CHANNEL secret and ITCH_USER $ITCH_GAME
     name: Upload web build to itch
     runs-on: ubuntu-24.04
+    if: ${{env.UPLOAD_ITCH}}
     env:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
       ITCH_USER: ${{ secrets.ITCH_USER }}
