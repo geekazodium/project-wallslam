@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ctlovg8a2hxjg"]
+
+[ext_resource type="Script" uid="uid://ckuwy6qqrhnow" path="res://scenes/checkpoint/checkpoint.gd" id="1_w77t2"]
+[ext_resource type="Texture2D" uid="uid://daq5ck36xdsd5" path="res://assets/icon.svg" id="2_qopk8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w77t2"]
+size = Vector2(68, 162)
+
+[node name="Checkpoint" type="Area2D" unique_id=1397541312]
+collision_layer = 0
+script = ExtResource("1_w77t2")
+metadata/_custom_type_script = "uid://ckuwy6qqrhnow"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=963522427]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_w77t2")
+debug_color = Color(0.009917615, 0.70196074, 0, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=574269306]
+offset_left = -45.0
+offset_top = -82.0
+offset_right = 83.0
+offset_bottom = -59.0
+text = "Checkpoint"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=165657077]
+modulate = Color(0.5253558, 1, 0.24742687, 1)
+z_index = -1
+position = Vector2(0, -56)
+scale = Vector2(0.453125, 1.234375)
+texture = ExtResource("2_qopk8")

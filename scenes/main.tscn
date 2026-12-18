@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://db04kfs1ci6ld"]
 
 [ext_resource type="PackedScene" uid="uid://e5e7alx2xohs" path="res://scenes/player/player_character_body.tscn" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://ctlovg8a2hxjg" path="res://scenes/checkpoint/checkpoint.tscn" id="3_jyhfs"]
 [ext_resource type="TileSet" uid="uid://dtsqqocui4m8n" path="res://assets/test_tileset.tres" id="3_sugp2"]
 
 [node name="Node2D" type="Node2D" unique_id=2072466248]
@@ -55,3 +56,18 @@ offset_right = 3536.0
 offset_bottom = -504.0
 text = "SUPRISE! Secret found
 walk in to lava to return"
+
+[node name="Checkpoint" parent="." unique_id=1397541312 instance=ExtResource("3_jyhfs")]
+position = Vector2(1265, -278)
+
+[node name="Checkpoint2" parent="." unique_id=110592278 instance=ExtResource("3_jyhfs")]
+position = Vector2(1744, -601)
+
+[node name="Checkpoint3" parent="." unique_id=686543894 instance=ExtResource("3_jyhfs")]
+position = Vector2(2011, -1014)
+
+[node name="Checkpoint4" parent="." unique_id=1781988285 instance=ExtResource("3_jyhfs")]
+position = Vector2(2918, -986)
+
+[node name="Checkpoint5" parent="." unique_id=1128659996 instance=ExtResource("3_jyhfs")]
+position = Vector2(3476, -1402)

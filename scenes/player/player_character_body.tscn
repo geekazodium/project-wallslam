@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bsoyly2hrt6sl" path="res://scenes/player/hurtbox.gd" id="3_hk85h"]
 [ext_resource type="Script" uid="uid://bkd1ypfg85pab" path="res://scenes/player/input_direction.gd" id="4_n6cqy"]
 [ext_resource type="Script" uid="uid://opsyqna78314" path="res://scenes/player/dash_reset_velocity.gd" id="4_rx00h"]
+[ext_resource type="Script" uid="uid://cr7ou3cbtn6xb" path="res://scenes/checkpoint_teleport.gd" id="6_rx00h"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0wfyh"]
 height = 38.0
@@ -67,6 +68,9 @@ metadata/_custom_type_script = "uid://bkd1ypfg85pab"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=639880437]
 zoom = Vector2(1.5, 1.5)
+
+[node name="CheckpointTeleport" type="Node" parent="." unique_id=1888656329]
+script = ExtResource("6_rx00h")
 
 [connection signal="cancel_lock" from="." to="DashResetVelocity" method="_cancel_lock"]
 [connection signal="timeout" from="DashResetVelocity" to="PlayerInputDirection" method="_reset_dash_velocity"]
