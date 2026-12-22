@@ -54,6 +54,13 @@ direction_up={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 1,
+"axis_value": -1.0,
+"script": null
 )]
 }
 direction_down={
@@ -74,6 +81,13 @@ direction_down={
 "unicode": 111,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 1,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -96,6 +110,13 @@ direction_left={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 0,
+"axis_value": -1.0,
+"script": null
 )]
 }
 direction_right={
@@ -116,6 +137,13 @@ direction_right={
 "unicode": 101,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 0,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -138,6 +166,14 @@ jump={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 0,
+"pressure": 0.0,
+"pressed": false,
+"script": null
 )]
 }
 dash={
@@ -158,6 +194,14 @@ dash={
 "unicode": 104,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 1,
+"pressure": 0.0,
+"pressed": false,
 "script": null
 )]
 }
